@@ -1,0 +1,74 @@
+{
+  "litellm_version": "1.113.4",
+  "overhead": {
+    "direct": {
+      "n": 250,
+      "p50_ms": 6.57,
+      "p95_ms": 7.09,
+      "mean_ms": 6.67
+    },
+    "through_litellm": {
+      "n": 250,
+      "p50_ms": 16.38,
+      "p95_ms": 19.8,
+      "mean_ms": 16.71
+    },
+    "p50_overhead_ms": 9.81,
+    "p95_overhead_ms": 12.71,
+    "mock_latency_ms": 5.0
+  },
+  "failover": {
+    "attempts_each": 100,
+    "with_fallback": {
+      "successes": 100,
+      "success_rate": 1.0,
+      "n": 100,
+      "p50_ms": 38.95,
+      "p95_ms": 52.55,
+      "mean_ms": 40.64
+    },
+    "without_fallback": {
+      "successes": 0,
+      "success_rate": 0.0,
+      "n": 100,
+      "p50_ms": 23.43,
+      "p95_ms": 27.23,
+      "mean_ms": 23.84
+    },
+    "added_p50_ms_vs_healthy_gateway": 22.57
+  },
+  "accounting": {
+    "gateway_calls": 250,
+    "mock_usage_per_call": {
+      "prompt_tokens": 120,
+      "completion_tokens": 30
+    },
+    "gateway_reported_usage_total": {
+      "prompt_tokens": 30000,
+      "completion_tokens": 7500
+    },
+    "expected_usage_total": {
+      "prompt_tokens": 30000,
+      "completion_tokens": 7500
+    },
+    "usage_exact_match": true,
+    "cost_reported_on_calls": 250,
+    "gateway_reported_cost_total_usd": 0.12,
+    "expected_cost_total_usd": 0.12,
+    "declared_pricing_usd_per_1m": {
+      "input": 2.0,
+      "output": 8.0
+    },
+    "provider_budget_config": {
+      "openai": {
+        "max_budget": 10.0,
+        "budget_duration": "1d"
+      }
+    }
+  },
+  "config_lines": 20,
+  "mock_counters": {
+    "primary_requests": 720,
+    "backup_requests": 100
+  }
+}
